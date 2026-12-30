@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.env*
+# The full CV, with marks, stays on this computer. The site uses public/Warda_Mehmood_CV.pdf.
+cv/
+# Early design drafts
+designs/

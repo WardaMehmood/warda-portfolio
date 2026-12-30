@@ -1,0 +1,42 @@
+.intro {
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; color: var(--cream);
+  background: linear-gradient(var(--tomato) 52%, #e8542a 84%);
+  /* Goes away even if no script ever gets to run again. */
+  animation: leave 0.4s 6s forwards;
+}
+.intro[data-playing='true'] { animation: leave 0.35s 1.6s forwards; }
+.sun { position: absolute; border-radius: 50%; background: var(--sun); translate: 0 55vh; }
+.intro[data-playing='true'] .sun { translate: 0 0 !important; transition: translate 1.2s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.intro svg { position: absolute; left: 0; top: 0; }
+
+.who { position: absolute; left: var(--left); top: var(--top); width: calc(1088 * var(--unit)); height: calc(1568 * var(--unit)); transform: translateY(var(--hidden)); }
+.head { position: absolute; inset: 0; transform-origin: 49% 80%; }
+.head img { position: absolute; max-width: none; }
+.under { left: 0; top: 0; width: 100%; }
+.over { left: calc(300 * var(--unit)); top: 0; width: calc(500 * var(--unit)); }
+.iris, .lids { left: calc(360 * var(--unit)); top: calc(220 * var(--unit)); width: calc(240 * var(--unit)); }
+.lids { opacity: 0; }
+.intro[data-playing='true'] .who { animation: rise 1.6s forwards; }
+.intro[data-playing='true'] .head { animation: tilt 1.6s forwards; }
+.intro[data-playing='true'] .iris { animation: look 1.6s forwards; }
+.intro[data-playing='true'] .lids { animation: blink 1.6s linear forwards; }
+
+.count { position: absolute; left: 50%; top: 20%; translate: -50% 0; font: 400 clamp(5rem, 15vw, 13rem)/1 var(--display); transition: opacity 0.2s; }
+.intro[data-playing='true'] .count { opacity: 0; }
+.skip { position: absolute; right: 24px; top: 24px; min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 14px; background: var(--cream); color: var(--deep); font-weight: 700; }
+
+@keyframes leave { to { opacity: 0; visibility: hidden; } }
+@keyframes rise {
+  0% { transform: translateY(var(--hidden)); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  24%, 58% { transform: translateY(var(--peek)); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+  80% { transform: translateY(calc(-22 * var(--unit))); animation-timing-function: ease-in-out; }
+  92%, 100% { transform: translateY(0); }
+}
+@keyframes tilt { 0%, 60% { transform: rotate(0); } 80% { transform: rotate(-2.5deg); } 100% { transform: rotate(0); } }
+@keyframes look {
+  0%, 24% { transform: translateX(0); }
+  29%, 38% { transform: translateX(calc(-5 * var(--unit))); }
+  43%, 52% { transform: translateX(calc(5 * var(--unit))); }
+  57%, 100% { transform: translateX(0); }
+}
+@keyframes blink { 0%, 52% { opacity: 0; } 54%, 57% { opacity: 1; } 59%, 76% { opacity: 0; } 78%, 90% { opacity: 1; } 93%, 100% { opacity: 0; } }

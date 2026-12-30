@@ -1,0 +1,52 @@
+/* The airmail sheet. Its lower edge stands behind the envelope, which covers the middle of the last row. */
+.sheet {
+  position: relative; width: min(820px, 100%); margin-inline: auto; padding: 14px 26px 0; color: var(--ink);
+  border: 12px solid transparent; border-radius: 16px; box-shadow: 0 9px 0 #8f200d;
+  background:
+    linear-gradient(#fffaf0 0 0) padding-box,
+    repeating-linear-gradient(-45deg, var(--cobalt) 0 18px, #fffaf0 18px 36px, var(--sun) 36px 54px, #fffaf0 54px 72px) border-box;
+  transform-origin: 50% 100%; transition: transform 0.75s cubic-bezier(0.3, 1.2, 0.5, 1) 0.4s, visibility 0s;
+}
+/* Closed, it is small enough to hide inside the envelope. */
+.sheet[data-open='false'] { visibility: hidden; transform: translateY(-14px) scale(0.24); transition: transform 0.42s cubic-bezier(0.5, 0, 0.7, 0.4), visibility 0s 0.42s; }
+.sheet h3 { font: 400 1.75rem/1.2 var(--display); }
+.sheet h3:focus-visible { outline: none; }
+.stamp { position: absolute; right: 24px; top: 10px; width: 44px; rotate: 5deg; }
+
+.fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto; gap: 12px 24px; margin-top: 10px; }
+.message { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; margin-bottom: 4px; line-height: 1.45; }
+.top label { font-weight: 700; }
+.error { color: #a8260f; font-size: 0.9375rem; font-weight: 700; }
+.fields input, .fields textarea {
+  display: block; width: 100%; height: 50px; padding: 0 14px; border: 2px solid #85765a; border-radius: 12px; background: #fff;
+  font-size: 1.0625rem; font-weight: 500; transition: border-color 0.15s;
+}
+.fields textarea {
+  flex: 1; min-height: 132px; padding: 5px 14px; resize: none; line-height: 32px;
+  /* Ruled like writing paper; the lines scroll with the text. */
+  background: repeating-linear-gradient(#fff 0 31px, #ddd6c6 31px 32px) 0 0 / 100% 32px local; background-position-y: -1px;
+}
+.fields :is(input, textarea):hover { border-color: var(--ink); }
+.fields :is(input, textarea):focus-visible { border-color: var(--cobalt); outline: 3px solid var(--cobalt); outline-offset: 0; }
+.fields [aria-invalid='true'] { border-color: #a8260f; box-shadow: inset 0 0 0 1px #a8260f; }
+
+.end { display: grid; grid-template-columns: 1fr 1fr; gap: 270px; align-items: center; height: 158px; margin: 20px -26px 0; padding-inline: 26px; background: #d9e2ff; border-radius: 0 0 4px 4px; }
+.go, .copy { min-height: 48px; padding: 0.55rem 1.1rem; border: 0; border-radius: 13px; font-weight: 700; line-height: 1.2; transition: translate 0.12s, box-shadow 0.12s; }
+.go { justify-self: start; background: var(--ink); color: #fffaf0; box-shadow: 0 5px 0 #000; }
+.copy { margin-top: 8px; min-height: 44px; background: var(--sun); box-shadow: 0 4px 0 #b87708; }
+.go:hover, .copy:hover { translate: 0 -2px; }
+.go:active, .copy:active { translate: 0 4px; box-shadow: none; }
+.note { font-size: 1rem; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .sheet { padding: 12px 14px 0; border-width: 10px; }
+  .sheet h3 { font-size: 1.5rem; }
+  .stamp { right: 14px; width: 38px; }
+  .fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .message { grid-column: 1; grid-row: auto; }
+  .end { display: block; height: auto; margin: 16px -14px 0; padding: 16px 14px 138px; }
+  .go { width: 100%; }
+  .note { margin-top: 14px; }
+  .copy { width: 100%; }
+}

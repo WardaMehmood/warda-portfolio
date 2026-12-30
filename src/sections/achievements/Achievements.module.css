@@ -1,0 +1,91 @@
+.section { background: var(--deep); color: #fffaf0; overflow: clip; }
+.show { position: relative; min-height: clamp(700px, 100svh, 880px); display: flex; align-items: center; }
+.canvas { position: absolute; inset: 0; touch-action: pan-y; visibility: hidden; }
+.show[data-ready='true'] .canvas { visibility: visible; }
+.show[data-ready='true'] .still { visibility: hidden; }
+
+.still { position: absolute; right: max(12px, 50% - 660px); top: 50%; translate: 0 -46%; width: min(780px, 56%); max-height: 90%; overflow: visible; }
+.piece { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.piece[data-on='true'] { transform: scale(1.09); }
+
+/* The words let the pointer through to the stage; only the cards and buttons take it. */
+.words { position: relative; width: min(1240px, 100% - 48px); margin-inline: auto; padding: 100px 0 48px; pointer-events: none; }
+.words > * { max-width: min(470px, 38vw); }
+.words h2 { font-size: clamp(2.25rem, 3.9vw, 3.5rem); }
+.list { margin-top: 1.5rem; display: grid; gap: 12px; }
+.list li {
+  pointer-events: auto; cursor: pointer; padding: 15px 20px 17px; border-radius: 18px; background: #0a2f2b;
+  transition: translate 0.35s cubic-bezier(0.2, 1.5, 0.4, 1), background 0.25s, color 0.25s;
+}
+.list li:hover { background: #0f4740; }
+.list li[data-on='true'] { background: var(--cap); color: var(--on); translate: 14px 0; box-shadow: 0 7px 0 color-mix(in srgb, var(--cap), #000 34%); }
+.list h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.01em; }
+.list h3 button { border: 0; background: none; padding: 0; text-align: start; border-radius: 6px; }
+.event { font-weight: 700; margin-top: 0.15rem; }
+.list p { line-height: 1.4; }
+
+.act, .row button, .large button {
+  --edge: color-mix(in srgb, var(--paint), #000 32%);
+  pointer-events: auto; min-height: 48px; padding: 0.55rem 1.25rem; border: 0; border-radius: 13px;
+  background: var(--paint); color: var(--write); font-weight: 700; box-shadow: 0 5px 0 var(--edge); transition: translate 0.12s, box-shadow 0.12s;
+}
+.play { display: flex; align-items: center; gap: 18px; margin-top: 1.6rem; }
+.play p { line-height: 1.35; font-size: 1rem; }
+.act { --paint: var(--cream); --write: var(--ink); flex: none; }
+.act:hover, .row button:hover { translate: 0 -2px; box-shadow: 0 7px 0 var(--edge); }
+.act:active, .row button:active { translate: 0 4px; box-shadow: 0 1px 0 var(--edge); }
+
+/* The front edge of the stage. */
+.shelf { position: relative; padding: 72px max(24px, 50% - 620px) 104px; border-top: 16px solid var(--sun); box-shadow: inset 0 14px 0 #0a2f2b; }
+.title { font: 400 clamp(1.75rem, 2.7vw, 2.5rem)/1.1 var(--display); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 2rem; }
+
+.slot { perspective: 1100px; }
+.tilt { height: 430px; cursor: pointer; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.18s ease-out; }
+.card { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.3, 1.35, 0.5, 1); }
+.card[data-turned='true'] { transform: rotateY(180deg); }
+.front, .back {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; border-radius: 28px;
+  backface-visibility: hidden; transform-style: preserve-3d; padding: 26px 26px 30px;
+}
+.front { background: var(--cap); color: var(--on); box-shadow: 0 12px 0 var(--side); }
+.back { background: var(--cream); color: var(--ink); box-shadow: 0 12px 0 #b9a273; transform: rotateY(180deg); }
+
+.sign { position: relative; flex: 1; transform-style: preserve-3d; }
+.sign svg { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; backface-visibility: hidden; overflow: visible; }
+.sign svg[data-side='true'] *:not([fill='none']):not(g) { fill: var(--side); }
+.sign svg[data-side='true'] [stroke] { stroke: var(--side); }
+
+.caption { transform: translateZ(26px); }
+.caption h4 { font-size: 1.625rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1rem; }
+.front .row button { --paint: var(--cream); --write: var(--ink); }
+.back .row button { --paint: var(--back); --write: #fffaf0; }
+.back > p { transform: translateZ(34px); font-weight: 600; font-size: 1.125rem; }
+.back strong { display: block; font: 400 clamp(1.75rem, 2.5vw, 2.375rem)/1.1 var(--display); color: var(--back); margin-top: 0.4rem; text-wrap: balance; }
+.stamp { position: absolute; right: 24px; bottom: 30px; width: 164px; padding: 18px; border-radius: 26px; background: var(--cap); transform: translateZ(30px) rotate(5deg); }
+.back .again { max-width: 9.5rem; }
+.again { font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+
+.picture { flex: 1; min-height: 0; width: 100%; margin-bottom: 18px; object-fit: cover; object-position: top; border-radius: 16px; background: var(--cream); }
+.large { margin: auto; padding: 16px; border: 0; border-radius: 22px; background: var(--cream); max-width: min(1000px, 94vw); max-height: 92svh; }
+.large::backdrop { background: #06201dcc; }
+.large img { display: block; max-width: 100%; max-height: calc(92svh - 110px); border-radius: 12px; }
+.large form { margin-top: 14px; display: flex; justify-content: flex-end; }
+.large button { --paint: var(--ink); --write: #fffaf0; }
+
+@media (max-width: 899px) {
+  .show { --view: clamp(330px, 104vw, 640px); flex-direction: column; min-height: 0; align-items: stretch; }
+  .words { display: contents; }
+  .words > * { max-width: none; margin-inline: 16px; position: relative; }
+  .words h2 { order: 0; min-height: 198px; padding: 104px 0 12px; font-size: clamp(1.875rem, 9.4vw, 2.75rem); pointer-events: none; }
+  .canvas { inset: 0 0 auto; height: calc(268px + var(--view)); }
+  .still { order: 1; position: relative; inset: auto; translate: none; align-self: center; width: min(100%, 640px); height: var(--view); max-height: none; }
+  .words .play { order: 2; margin-top: 8px; margin-bottom: 34px; min-height: 56px; gap: 14px; pointer-events: none; }
+  .play p { font-size: 0.9375rem; }
+  .list { order: 3; margin-top: 0; padding-bottom: 48px; }
+  .list li[data-on='true'] { translate: 0 -2px; }
+  .cards { grid-template-columns: 1fr; gap: 34px; max-width: 460px; }
+  .tilt { height: 360px; }
+  .shelf { padding: 56px 16px 84px; }
+}

@@ -1,0 +1,74 @@
+.about {
+  position: relative; isolation: isolate; overflow: clip;
+  display: grid; align-items: center;
+  grid-template: 'words spot' minmax(max(100svh, 660px), auto) / minmax(0, 49fr) minmax(0, 51fr);
+  background: var(--sun) radial-gradient(circle, #ffd07a 2.6px, transparent 3.2px) center / 46px 46px;
+  touch-action: pan-y;
+}
+/* The canvas fills the section, so things can be thrown anywhere, but it stays behind the text. */
+.canvas { position: absolute; inset: 0; z-index: -1; }
+.spot { grid-area: spot; align-self: stretch; position: relative; z-index: -2; }
+.wave {
+  position: absolute; left: 50%; top: 50%; width: 120vmax; height: 120vmax; margin: -60vmax;
+  border-radius: 50%; border: 9vmax solid #ffd585; opacity: 0;
+  animation: wave 1.1s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+@keyframes wave { from { scale: 0.05; opacity: 1; } to { scale: 1.15; opacity: 0; } }
+
+.words { grid-area: words; padding: 104px 0 56px clamp(24px, 6.4vw, 128px); }
+.words h2 { font-size: clamp(2.75rem, 6vw, 6.75rem); line-height: 0.98; }
+.line { margin-top: clamp(1rem, 2.8svh, 1.75rem); max-width: clamp(28rem, 34vw, 42rem); text-wrap: pretty; font-size: clamp(1.125rem, 1.5vw, 1.875rem); line-height: 1.45; font-weight: 500; }
+
+.asks { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 0.85rem; max-width: clamp(30rem, 37vw, 46rem); margin-top: clamp(1.5rem, 4.5svh, 2.75rem); }
+.asks button, .asks a {
+  min-height: 3.75rem; padding: 0.7rem 0.9rem; border: 0; border-radius: 18px;
+  font-weight: 700; font-size: clamp(1.0625rem, 1.25vw, 1.5rem); line-height: 1.25;
+}
+.asks button {
+  background: #fff6e4; color: var(--ink); box-shadow: 0 7px 0 #b9741a;
+  transition: translate 0.14s, box-shadow 0.14s, background-color 0.2s;
+}
+.asks button:hover { translate: 0 -2px; box-shadow: 0 9px 0 #b9741a; }
+.asks button:active, .asks button[aria-pressed='true'] { translate: 0 5px; box-shadow: 0 2px 0 #1a2585; }
+.asks button[aria-pressed='true'] { background: var(--cobalt); color: #fff; }
+.asks .turn, .asks .turn:hover { background: var(--tomato); color: #fff; box-shadow: 0 7px 0 #7f1c0b; }
+.asks .turn:active { box-shadow: 0 2px 0 #7f1c0b; }
+.asks a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration-thickness: 2px; }
+.asks a:hover { text-decoration-thickness: 4px; }
+.asks svg { flex: none; }
+.hint { margin-top: 1.6rem; font-weight: 600; font-size: clamp(1rem, 1.05vw, 1.25rem); }
+.about:has(.still) .hint { display: none; }
+.words :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.still {
+  position: absolute; right: 13%; top: 50%; translate: 0 -50%; width: 19rem;
+  display: flex; flex-direction: column; overflow: hidden; padding-bottom: 1.5rem;
+  border: 12px solid var(--green); border-radius: 28px; background: #fff6e4;
+}
+.still img { width: 100%; height: 15.5rem; object-fit: cover; object-position: 50% 3%; background: #b9e0d2; }
+.still strong { padding: 1.1rem 1.25rem 0; font: 400 1.75rem/1.05 var(--display); }
+.still span { padding: 0.5rem 1.25rem 0; font-weight: 600; color: #176f5f; line-height: 1.35; }
+
+.still .said { min-height: 21rem; margin: 0 0 -1.5rem; padding: 0.4rem 0.2rem 1.5rem; background: #0d3b36; color: #fff6e4; }
+.said strong { display: block; color: var(--sun); }
+.said span { display: block; padding-top: 1rem; font-size: 1.4375rem; line-height: 1.3; color: inherit; }
+
+/* On a phone the questions sit right under the badge, so the answer turns up in view. */
+@media (max-width: 860px) {
+  .about { display: flex; flex-direction: column; align-items: stretch; }
+  .spot { height: min(134vw, 64svh); }
+  .words { display: contents; }
+  .words > * { order: 1; margin-inline: 20px; }
+  .asks { margin-top: 0.5rem; max-width: none; gap: 0.85rem 0.7rem; }
+  .asks button, .asks a { min-height: 3.25rem; padding: 0.5rem 0.4rem; font-size: 1rem; }
+  .asks a { padding-inline: 0; gap: 0.35rem; }
+  .words h2 { order: 2; margin-top: 2.25rem; font-size: clamp(2.6rem, 13vw, 4.75rem); }
+  .line { order: 3; }
+  .hint { order: 4; margin-bottom: 64px; }
+  .still { right: auto; left: 50%; top: 92px; translate: -50% 0; width: 15rem; }
+  .still img { height: 11rem; }
+  .still .said { min-height: 17.5rem; }
+  .said strong { font-size: 1.375rem; }
+  .said span { font-size: 1.1875rem; }
+}
