@@ -6,7 +6,7 @@ export const person = {
   email: 'wardamehmood8@gmail.com',
   linkedin: 'https://www.linkedin.com/in/warda-mehmood-212101292/',
   github: 'https://github.com/WardaMehmood',
-  cv: '/Warda_Mehmood_CV.pdf',
+  cv: `${import.meta.env.BASE_URL}Warda_Mehmood_CV.pdf`,
 };
 
 export const solvia = {

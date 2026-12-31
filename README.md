@@ -70,6 +70,10 @@ npm run preview  # view the build
 
 In development, `/?only=about` shows a single section.
 
+## Deploy
+
+Every push to `main` builds the site and publishes it on GitHub Pages, using the GitHub Actions workflow in `.github/workflows/deploy.yml`.
+
 ## Where things are
 
 ```text

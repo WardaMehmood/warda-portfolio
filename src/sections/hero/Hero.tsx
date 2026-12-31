@@ -127,6 +127,8 @@ export default function Hero() {
   }, [stage]);
 
   const endIntro = useCallback(() => setIntro(false), []);
+  // index.html paints the page in the colour of the intro until the intro itself is there.
+  useLayoutEffect(() => document.documentElement.classList.remove('opening'), []);
   // The scene reports its first frames, and also when its canvas goes away.
   const report = useCallback((on: boolean) => {
     drawnRef.current = on;
@@ -181,7 +183,7 @@ export default function Hero() {
           <div ref={copy} className={css.copy} aria-hidden inert><Words copy /></div>
         </div>
       </div>
-      {intro && l && <Intro layout={l} drawn={drawnRef} onDone={endIntro} />}
+      {intro && <Intro drawn={drawnRef} onDone={endIntro} />}
     </section>
   );
 }

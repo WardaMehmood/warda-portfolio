@@ -1,42 +1,53 @@
+/* One camera for all five blocks, a little above them. */
 .intro {
-  position: fixed; inset: 0; z-index: 60; overflow: hidden; color: var(--cream);
-  background: linear-gradient(var(--tomato) 52%, #e8542a 84%);
+  --size: min(11.5vw, 24vh);
+  position: fixed; inset: 0; z-index: 60; overflow: hidden;
+  perspective: calc(var(--size) * 6); perspective-origin: 50% calc(50% - var(--size) * 2.6);
   /* Goes away even if no script ever gets to run again. */
-  animation: leave 0.4s 6s forwards;
+  animation: gone 0.4s 7s forwards;
 }
-.intro[data-playing='true'] { animation: leave 0.35s 1.6s forwards; }
-.sun { position: absolute; border-radius: 50%; background: var(--sun); translate: 0 55vh; }
-.intro[data-playing='true'] .sun { translate: 0 0 !important; transition: translate 1.2s cubic-bezier(0.2, 0.8, 0.3, 1); }
-.intro svg { position: absolute; left: 0; top: 0; }
+.intro[data-leaving='true'] { pointer-events: none; }
+/* Strips and blocks share one space, so a block is never cut by the strip next to it. */
+.scene { position: absolute; inset: 0; transform-style: preserve-3d; }
 
-.who { position: absolute; left: var(--left); top: var(--top); width: calc(1088 * var(--unit)); height: calc(1568 * var(--unit)); transform: translateY(var(--hidden)); }
-.head { position: absolute; inset: 0; transform-origin: 49% 80%; }
-.head img { position: absolute; max-width: none; }
-.under { left: 0; top: 0; width: 100%; }
-.over { left: calc(300 * var(--unit)); top: 0; width: calc(500 * var(--unit)); }
-.iris, .lids { left: calc(360 * var(--unit)); top: calc(220 * var(--unit)); width: calc(240 * var(--unit)); }
-.lids { opacity: 0; }
-.intro[data-playing='true'] .who { animation: rise 1.6s forwards; }
-.intro[data-playing='true'] .head { animation: tilt 1.6s forwards; }
-.intro[data-playing='true'] .iris { animation: look 1.6s forwards; }
-.intro[data-playing='true'] .lids { animation: blink 1.6s linear forwards; }
+.strip { position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 20%); width: calc(20% + 1px); background: var(--sun); transform-style: preserve-3d; }
+.intro[data-leaving='true'] .strip { transform: translateY(-105%); transition: transform 0.7s calc(var(--i) * 0.075s) cubic-bezier(0.7, 0, 0.2, 1); }
 
-.count { position: absolute; left: 50%; top: 20%; translate: -50% 0; font: 400 clamp(5rem, 15vw, 13rem)/1 var(--display); transition: opacity 0.2s; }
-.intro[data-playing='true'] .count { opacity: 0; }
-.skip { position: absolute; right: 24px; top: 24px; min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 14px; background: var(--cream); color: var(--deep); font-weight: 700; }
+.place { position: absolute; left: 50%; top: 52%; width: var(--size); height: var(--size); margin: calc(var(--size) / -2); transform-style: preserve-3d; transform: translateX(calc((2 - var(--i)) * (20vw - var(--size) * 1.18))) translateZ(calc(var(--size) * 0.55)); }
+.shadow { position: absolute; inset: -4%; background: #dd9014; transform: translateY(50%) rotateX(90deg); }
+.jump, .block { position: absolute; inset: 0; transform-style: preserve-3d; }
+.strip[data-state='next'] .jump { animation: wait 0.9s 0.25s ease-in-out infinite; }
+.strip[data-state='turned'] .jump { animation: jump 0.6s; }
+.block { transition: transform 0.6s cubic-bezier(0.35, 0, 0.25, 1.25); }
+.strip[data-state='turned'] .block { transform: rotateX(-90deg); }
 
-@keyframes leave { to { opacity: 0; visibility: hidden; } }
-@keyframes rise {
-  0% { transform: translateY(var(--hidden)); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
-  24%, 58% { transform: translateY(var(--peek)); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
-  80% { transform: translateY(calc(-22 * var(--unit))); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: translateY(0); }
+.block > * { position: absolute; inset: 0; display: grid; place-items: center; background: var(--color); color: var(--mark); }
+.block > *::after { content: ''; position: absolute; inset: 0; background: var(--shade, #000); opacity: var(--much, 0); transition: opacity 0.6s; }
+.front { transform: translateZ(calc(var(--size) / 2)); }
+.top { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); --shade: #fff; --much: 0.24; }
+.back { transform: rotateX(180deg) translateZ(calc(var(--size) / 2)); --shade: #fff; }
+.left { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); --much: 0.2; }
+.right { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); --much: 0.2; }
+/* The light stays above while the block turns under it. */
+.strip[data-state='turned'] .front { --much: 0.35; }
+.strip[data-state='turned'] .top { --much: 0; }
+.strip[data-state='turned'] .back { --much: 0.24; }
+
+.front svg { width: 56%; fill: currentColor; }
+.top span { font: 400 calc(var(--size) * 0.66)/1 var(--display); opacity: 0; }
+.strip[data-state='turned'] .top span { opacity: 1; }
+
+.skip { position: absolute; right: 24px; top: 24px; min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 14px; background: var(--ink); color: var(--cream); font-weight: 700; transition: opacity 0.2s; }
+.intro[data-leaving='true'] .skip { opacity: 0; }
+
+@media (max-width: 700px) { .intro { --size: 13vw; } }
+
+@keyframes gone { to { opacity: 0; visibility: hidden; } }
+@keyframes wait { 0%, 55%, 100% { transform: rotateZ(0); } 15%, 40% { transform: rotateZ(-4deg); } 28% { transform: rotateZ(4deg); } }
+@keyframes jump {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  45% { transform: translateY(-62%); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  82% { transform: translateY(0) scale3d(1, 1, 1); }
+  90% { transform: translateY(4%) scale3d(1.06, 0.92, 1.06); }
+  100% { transform: translateY(0) scale3d(1, 1, 1); }
 }
-@keyframes tilt { 0%, 60% { transform: rotate(0); } 80% { transform: rotate(-2.5deg); } 100% { transform: rotate(0); } }
-@keyframes look {
-  0%, 24% { transform: translateX(0); }
-  29%, 38% { transform: translateX(calc(-5 * var(--unit))); }
-  43%, 52% { transform: translateX(calc(5 * var(--unit))); }
-  57%, 100% { transform: translateX(0); }
-}
-@keyframes blink { 0%, 52% { opacity: 0; } 54%, 57% { opacity: 1; } 59%, 76% { opacity: 0; } 78%, 90% { opacity: 1; } 93%, 100% { opacity: 0; } }
