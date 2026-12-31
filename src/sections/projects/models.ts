@@ -87,7 +87,7 @@ const landmarks: Record<string, () => THREE.BufferGeometry> = {
     k.add(new THREE.SphereGeometry(0.26, 24, 12, 0, Math.PI * 2, 0, HALF), C.tomato, [0.42, 0.36, 0.08], [0, 0, 0], [1, 0.9, 1]);
     return k.build();
   },
-  swiftlines() {
+  skyline() {
     const k = new Kit();
     k.add(box(1.6, 0.1, 0.8, 0.04), C.cream, [0, 0.05, 0]);
     k.add(box(1.4, 1, 0.06, 0.03), C.mint, [0, 0.62, -0.28]);
@@ -323,7 +323,7 @@ function build(names: { id: string; title: string }[]) {
     face: new THREE.PlaneGeometry(1.74, 0.394),
     hit: new THREE.BoxGeometry(1.9, 2, 1.3).translate(0, 0.9, 0),
     signs: canvases,
-    landmarks: names.map(({ id }) => (landmarks[id] ?? landmarks.swiftlines)()),
+    landmarks: names.map(({ id }) => (landmarks[id] ?? landmarks.skyline)()),
   };
 }
 

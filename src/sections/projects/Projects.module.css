@@ -25,7 +25,7 @@
 /* A card is a bus ticket: a picture above the tear line, the name on the stub below it. */
 .card { position: absolute; inset: 0; will-change: transform; cursor: pointer; --mount: var(--tomato); --on: #fff; --notch: 13px; --tear: 68%; }
 .card[data-id='quizior'], .card[data-id='wardrobe'] { --mount: var(--sun); --on: var(--ink); }
-.card[data-id='swiftlines'], .card[data-id='cubot'] { --mount: var(--cobalt); }
+.card[data-id='skyline'], .card[data-id='cubot'] { --mount: var(--cobalt); }
 .card[data-id='excursion'], .card[data-id='feedback'] { --mount: var(--deep); }
 .tilt { height: 100%; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 0.18s ease-out; }
 .flip { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1); }
@@ -46,13 +46,13 @@
 .stub p { margin-top: 0.35rem; font-weight: 500; line-height: 1.35; }
 .shine { position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--shine, 0) * 0.34); transition: opacity 0.3s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #fff, #fff0 48%); }
 
-.pill, .visit, .controls button {
+.pill, .visit, .code, .controls button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 46px; padding: 0 1.15rem;
   border: 0; border-radius: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: translate 0.15s, background-color 0.15s;
 }
 .pill { background: var(--cream); color: var(--ink); }
 .pill:hover { background: #fff; }
-.pill:active, .visit:active, .controls button:active { translate: 0 2px; }
+.pill:active, .visit:active, .code:active, .controls button:active { translate: 0 2px; }
 
 .back { transform: rotateY(180deg); background: #fffaf0; color: var(--ink); padding: 26px 24px 22px; justify-content: space-between; cursor: default; user-select: text; border-top: 14px solid var(--mount); --tear: calc(100% - 92px); }
 .back h3 { font-size: clamp(1.375rem, calc(var(--w) * 0.075), 1.9rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
@@ -64,6 +64,7 @@
 .actions { display: flex; justify-content: space-between; gap: 0.5rem; }
 .back .pill { background: #f3dfb6; padding-inline: 0.95rem; }
 .visit { background: var(--mount); color: var(--on); }
+.code { margin-left: auto; background: var(--ink); color: #fff; }
 
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 34px; }
 .controls p { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -96,6 +97,7 @@
 @container (max-width: 279px) {
   .back { padding-inline: 14px; }
   .back .actions > * { padding-inline: 0.7rem; }
+  .back .code + .visit svg { display: none; }
   .back .about { font-size: 0.9375rem; line-height: 1.4; }
 }
 @media (max-width: 859px) {
@@ -109,5 +111,5 @@
   .stub p { display: none; }
   .controls { margin-top: 24px; margin-inline: -20px; }
   .route { margin-inline: calc((var(--w) - 100vw) / 2 + 12px); }
-  .pill, .visit { min-height: 44px; padding-inline: 0.9rem; }
+  .pill, .visit, .code { min-height: 44px; padding-inline: 0.9rem; }
 }

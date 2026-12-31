@@ -59,7 +59,7 @@ function Educatex() {
   );
 }
 
-function Swiftlines() {
+function Skyline() {
   return (
     <>
       <rect width="400" height="330" fill="#9adbe6" />
@@ -382,7 +382,7 @@ function Wardrobe() {
   );
 }
 
-const art: Record<string, () => React.JSX.Element> = { educatex: Educatex, quizior: Quizior, swiftlines: Swiftlines, excursion: Excursion, gamevault: Gamevault, cubot: Cubot, wardrobe: Wardrobe, feedback: Feedback };
+const art: Record<string, () => React.JSX.Element> = { educatex: Educatex, quizior: Quizior, skyline: Skyline, excursion: Excursion, gamevault: Gamevault, cubot: Cubot, wardrobe: Wardrobe, feedback: Feedback };
 
 export function Picture({ id, className }: { id: string; className?: string }) {
   const Art = art[id] ?? Educatex;

@@ -135,9 +135,12 @@ export default function Projects() {
                           </ul>
                         </div>
                         <div className={s.actions}>
-                          <button type="button" className={s.pill} onClick={() => flip(false)}>
-                            Turn back <Turn />
+                          <button type="button" className={s.pill} aria-label="Turn back" onClick={() => flip(false)}>
+                            {p.repo && p.link ? 'Back' : 'Turn back'} <Turn />
                           </button>
+                          {p.repo && (
+                            <a className={s.code} href={p.repo} target="_blank" rel="noreferrer" draggable={false} aria-label={`Code of ${p.title} on GitHub, opens in a new tab`}>Code</a>
+                          )}
                           {p.link && (
                             <a className={s.visit} href={p.link} target="_blank" rel="noreferrer" draggable={false} aria-label={`Visit ${p.title}, opens in a new tab`}>
                               Visit <Arrow />
