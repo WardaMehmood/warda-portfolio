@@ -24,8 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # The site lives at <user>.github.io/<repository>/, so every link needs that prefix.
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

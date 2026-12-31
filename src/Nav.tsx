@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { person } from './content';
+import { useEffect, useRef, useState } from 'react';
+import { cvs } from './content';
 import css from './Nav.module.css';
 
 const LINKS = [
@@ -14,6 +14,8 @@ const LINKS = [
 export function Nav() {
   const [current, setCurrent] = useState('');
   const [open, setOpen] = useState(false);
+  const [choosing, setChoosing] = useState(false);
+  const cv = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const seen = new IntersectionObserver(
@@ -21,11 +23,20 @@ export function Nav() {
       { rootMargin: '-45% 0px -50%' },
     );
     document.querySelectorAll('main > section').forEach((s) => seen.observe(s));
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      setChoosing(false);
+    };
+    const away = (e: Event) => !cv.current!.contains(e.target as Node) && setChoosing(false);
     window.addEventListener('keydown', esc);
+    window.addEventListener('pointerdown', away);
+    window.addEventListener('focusin', away);
     return () => {
       seen.disconnect();
       window.removeEventListener('keydown', esc);
+      window.removeEventListener('pointerdown', away);
+      window.removeEventListener('focusin', away);
     };
   }, []);
 
@@ -39,7 +50,18 @@ export function Nav() {
         {LINKS.map(([id, label]) => (
           <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined} onClick={() => setOpen(false)}>{label}</a>
         ))}
-        <a className={css.cv} href={person.cv} target="_blank" rel="noreferrer">CV</a>
+        <div ref={cv} className={css.cv}>
+          <button className={css.pick} aria-expanded={choosing} aria-controls="cvs" onClick={() => setChoosing(!choosing)}>Download CV</button>
+          <ul id="cvs" className={css.cvs} data-open={choosing}>
+            {cvs.map((c) => (
+              <li key={c.name}>
+                <a href={c.file} download onClick={() => { setChoosing(false); setOpen(false); }}>
+                  <b>{c.name}</b><span>{c.note}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
     </header>
   );

@@ -8,12 +8,40 @@ export const compose = ({ name, email, message }: Letter) => `${message.trim()}\
 // Windows drops longer mail links without a word.
 const LONGEST = 1900;
 
+export const direct = person.formKey !== '';
+
+/** Sends the letter from the page. It arrives in Warda's inbox, and her reply goes to the visitor. */
+export async function post(letter: Letter, trap: boolean) {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 15000);
+  try {
+    const answer = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: person.formKey,
+        subject: `Portfolio message from ${letter.name.trim()}`,
+        from_name: 'Portfolio',
+        name: letter.name.trim(),
+        email: letter.email.trim(),
+        message: letter.message.trim(),
+        botcheck: trap,
+      }),
+      signal: stop.signal,
+    });
+    return answer.ok && (await answer.json()).success === true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Hands the letter to the visitor's own email app; the visitor presses send there.
- * This is the only place to change if a real form service is added later.
  * 'long' means the app opens without the message, which then has to be pasted in.
  */
-export function send(letter: Letter): 'opened' | 'long' {
+export function mail(letter: Letter): 'opened' | 'long' {
   const link = (body: string) =>
     `mailto:${person.email}?subject=${encodeURIComponent(`Message from ${letter.name.trim()}`)}${body && `&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`}`;
   const full = link(compose(letter));

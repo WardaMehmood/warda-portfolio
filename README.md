@@ -84,4 +84,4 @@ src/
   sections/      one folder for each section
 ```
 
-The contact form opens the visitor's own email app. To use a form service instead, change `src/sections/contact/send.ts`.
+The contact form sends messages through [Web3Forms](https://web3forms.com). Put its access key in `formKey` in `src/content.ts`. Without a key, the form opens the visitor's own email app.

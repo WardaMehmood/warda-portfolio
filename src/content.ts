@@ -6,8 +6,15 @@ export const person = {
   email: 'wardamehmood8@gmail.com',
   linkedin: 'https://www.linkedin.com/in/warda-mehmood-212101292/',
   github: 'https://github.com/WardaMehmood',
-  cv: `${import.meta.env.BASE_URL}Warda_Mehmood_CV.pdf`,
+  // The access key from web3forms.com. It is meant to be public. With it, the letter is sent
+  // from the page itself; while it is empty, the visitor's own email app opens instead.
+  formKey: '',
 };
+
+export const cvs = [
+  { name: 'Simple CV', note: 'One column, for jobs', file: `${import.meta.env.BASE_URL}Warda_Mehmood_CV.pdf` },
+  { name: 'European CV', note: 'Europass style', file: `${import.meta.env.BASE_URL}Warda_Mehmood_CV_Europass.pdf` },
+];
 
 export const solvia = {
   name: 'Solvia Codes',

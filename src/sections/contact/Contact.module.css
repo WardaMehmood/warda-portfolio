@@ -36,8 +36,8 @@
 /* Address label and stamps. */
 .desk { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: stretch; }
 .label { position: relative; display: grid; align-content: center; padding: 22px 30px 26px; border-radius: 24px; background: var(--cream); color: var(--ink); box-shadow: 0 9px 0 #8f200d; }
-.text { font-size: 1.125rem; font-weight: 500; line-height: 1.4; max-width: 30rem; margin-bottom: 6px; text-wrap: balance; }
-.postmark { position: absolute; right: 26px; top: 22px; width: 250px; color: #b3a07a; rotate: -7deg; pointer-events: none; }
+.text { font-size: 1.125rem; font-weight: 500; line-height: 1.4; max-width: 23rem; margin-bottom: 6px; text-wrap: balance; }
+.postmark { position: absolute; right: 24px; top: 22px; width: 118px; aspect-ratio: 1; overflow: hidden; color: #b3a07a; rotate: -7deg; pointer-events: none; }
 .address { justify-self: start; font-size: clamp(1.25rem, 2.35vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; text-decoration-thickness: 3px; border-radius: 6px; overflow-wrap: anywhere; }
 .address:hover { color: #a8260f; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
@@ -54,6 +54,7 @@
 .stamps li:nth-child(1) .stamp { rotate: -2deg; }
 .stamps li:nth-child(2) .stamp { rotate: 1.5deg; }
 .stamps li:nth-child(3) .stamp { rotate: -1deg; }
+.stamps li:nth-child(4) .stamp { rotate: 2deg; }
 .stamps .stamp:hover { translate: 0 -8px; rotate: 0deg; }
 .paper {
   --hole: 5px;
@@ -88,9 +89,9 @@
 .flat[data-open='true'] .back { background: #d9e2ff; transition: background-color 0.2s 0.4s; }
 .flat[data-open='true'] .seal { scale: 0; }
 
-/* Only the round part of the postmark fits here. */
-@media (max-width: 1360px) {
-  .postmark { right: 24px; width: 118px; aspect-ratio: 1; overflow: hidden; }
+/* Four stamps leave no room for the postmark here. */
+@media (min-width: 1101px) {
+  .postmark { display: none; }
 }
 @media (max-width: 1100px) {
   .desk { grid-template-columns: minmax(0, 1fr); }
@@ -104,8 +105,7 @@
   .address { font-size: clamp(1.0625rem, 5.4vw, 1.75rem); }
   .actions > * { flex: 1; text-align: center; white-space: nowrap; padding-inline: 0.8rem; }
   .postmark { display: none; }
-  .stamps { gap: 10px; }
-  .stamps li { flex: 1; max-width: 142px; }
+  .stamps { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 14px; }
   .paper { width: auto; min-height: 142px; padding: 12px 12px 10px; }
   .picture svg { width: 40px; height: 40px; }
   .footer { padding-top: 30px; }

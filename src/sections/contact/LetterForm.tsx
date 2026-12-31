@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type ReactNode, type RefObject, type SubmitEvent } from 'react';
 import { person } from '../../content';
-import { compose, send, type Letter } from './send';
+import { compose, direct, mail, post, type Letter } from './send';
 import css from './LetterForm.module.css';
 
 type Field = keyof Letter;
@@ -23,11 +23,13 @@ export function LetterForm({ id, open, sheet }: Props) {
   const inputs = useRef<Partial<Record<Field, HTMLInputElement | HTMLTextAreaElement | null>>>({});
   const [letter, setLetter] = useState<Letter>({ name: '', email: '', message: '' });
   const [wrong, setWrong] = useState<Partial<Letter>>({});
-  const [result, setResult] = useState<'' | 'opened' | 'long'>('');
+  const [result, setResult] = useState<'' | 'sending' | 'sent' | 'failed' | 'opened' | 'long'>('');
+  const trap = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState<'' | 'yes' | 'no'>('');
 
-  const submit = (e: SubmitEvent) => {
+  const submit = async (e: SubmitEvent) => {
     e.preventDefault();
+    if (result === 'sending') return;
     const found = check(letter);
     setWrong(found);
     setCopied('');
@@ -35,7 +37,12 @@ export function LetterForm({ id, open, sheet }: Props) {
     if (first) {
       setResult('');
       inputs.current[first]!.focus();
-    } else setResult(send(letter));
+    } else if (direct) {
+      setResult('sending');
+      const sent = await post(letter, trap.current!.checked);
+      setResult(sent ? 'sent' : 'failed');
+      if (sent) setLetter((now) => ({ ...now, message: '' }));
+    } else setResult(mail(letter));
   };
 
   const copy = async () => {
@@ -55,6 +62,7 @@ export function LetterForm({ id, open, sheet }: Props) {
     name: field,
     required: true,
     value: letter[field],
+    readOnly: result === 'sending',
     ref: (el: HTMLInputElement | HTMLTextAreaElement | null) => void (inputs.current[field] = el),
     'aria-invalid': wrong[field] ? true : undefined,
     'aria-describedby': wrong[field] ? `${uid}${field}-error` : undefined,
@@ -91,16 +99,25 @@ export function LetterForm({ id, open, sheet }: Props) {
         {row('message', 'Your message', <textarea {...bind('message')} />)}
       </div>
       <div className={css.end}>
-        <button type="submit" className={css.go}>Open in my email app</button>
+        {/* Only robots fill this in. */}
+        <input ref={trap} type="checkbox" name="botcheck" className={css.trap} tabIndex={-1} aria-hidden="true" />
+        <button type="submit" className={css.go} aria-disabled={result === 'sending' || undefined}>
+          {!direct ? 'Open in my email app' : result === 'sending' ? 'Sending…' : 'Send message'}
+        </button>
         <div className={css.note}>
           <p role="status">
             {copied === 'yes' ? <>Copied. Paste it into an email to <b>{person.email}</b></>
               : copied === 'no' ? 'Copying is blocked, so I selected your message for you.'
               : result === 'opened' ? 'Your email app should have opened. Press send there, or copy the message.'
               : result === 'long' ? 'Your message is too long to fill in for you. Copy it, then paste it into the email.'
+              : result === 'sending' ? 'Your letter is on its way.'
+              : result === 'sent' ? <b>Sent. Thank you! I’ll reply to your email.</b>
+              : result === 'failed' ? 'That did not go through. Try again, or send it from your email app.'
+              : direct ? 'It comes straight to my inbox. I’ll reply to your email.'
               : 'This writes the email for you. You press send in your own app.'}
           </p>
-          {result && <button type="button" className={css.copy} onClick={copy}>{copied === 'yes' ? 'Copied' : 'Copy message'}</button>}
+          {result === 'failed' && <button type="button" className={css.copy} onClick={() => setResult(mail(letter))}>Open email app</button>}
+          {(result === 'opened' || result === 'long') && <button type="button" className={css.copy} onClick={copy}>{copied === 'yes' ? 'Copied' : 'Copy message'}</button>}
         </div>
       </div>
     </form>

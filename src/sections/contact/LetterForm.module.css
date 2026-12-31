@@ -35,6 +35,8 @@
 .go, .copy { min-height: 48px; padding: 0.55rem 1.1rem; border: 0; border-radius: 13px; font-weight: 700; line-height: 1.2; transition: translate 0.12s, box-shadow 0.12s; }
 .go { justify-self: start; background: var(--ink); color: #fffaf0; box-shadow: 0 5px 0 #000; }
 .copy { margin-top: 8px; min-height: 44px; background: var(--sun); box-shadow: 0 4px 0 #b87708; }
+.go[aria-disabled] { opacity: 0.7; cursor: progress; }
+.trap { display: none; }
 .go:hover, .copy:hover { translate: 0 -2px; }
 .go:active, .copy:active { translate: 0 4px; box-shadow: none; }
 .note { font-size: 1rem; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
